@@ -44,17 +44,10 @@ AYZ-RECON/
 
 📦 Installation
 
-Clone the repository:
-
 git clone https://github.com/imzay-dev/AYZ-Recon.git
-
-Navigate into the project:
-
 cd AYZ-Recon
-
-Install dependencies:
-
-pip install rich
+pip install -r requirements.txt
+python main.py
 
 ▶️ Usage
 
@@ -92,7 +85,6 @@ The developer is not responsible for unauthorized or illegal use of this softwar
 
 👨‍💻 Developer: Zay
 
-<<<<<<< HEAD
 Python Network Reconnaissance Project
 
 ---
