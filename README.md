@@ -102,4 +102,3 @@ Python Network Reconnaissance Project
 Developed with Python.
 
 ⭐ If you find this project useful, consider giving it a star on GitHub.
->>>>>>> ce9c0b5 (Major bug fixes)
