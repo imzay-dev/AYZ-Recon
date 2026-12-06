@@ -1,56 +1,90 @@
-import socket , errno
 
-ports = [22, 53 , 443,]
-def scan_port(target, port):
-  with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as con:
-    con.settimeout(0.9)
+import socket
+import errno
+
+ports = [22, 53, 443]
+
+
+def scan_port(target, port, timeout=0.9):
+    if not isinstance(target, str) or not target.strip():
+        raise ValueError("Target must be a valid IP address or hostname")
+
+    if isinstance(port, bool) or not isinstance(port, int):
+        raise ValueError("Port must be an integer")
+
+    if not 1 <= port <= 65535:
+        raise ValueError("Port must be between 1 and 65535")
+
+    if timeout <= 0:
+        raise ValueError("Timeout must be greater than zero")
+
+    target = target.strip()
+    error = None
+
     try:
-      connection = con.connect_ex((target, port))
-      if connection == 0:
-        status ="open"
-      elif connection == errno.ECONNREFUSED:
-        status = "closed"
-      elif connection == errno.ETIMEDOUT:
-        status = "unknown"
-      else:
-        status= "unknown"
-      return{
-        "target":target,
-        "port":port,
-        "status":status
-      }
-    except (TimeoutError, OSError) as error:
-            return {
-                "target": target,
-                "port": port,
-                "status": "unknown",
-                "error": str(error)
-            }
+        with socket.create_connection((target, port), timeout=timeout):
+            status = "open"
 
-def scan_ports(target, ports):
-  results = []
-  attempted_ports = []
-  unknown = []
-  open_ports  = [] 
-  closed  = []
-  for port in ports:
-    result = scan_port(target, port)
-    results.append(result)
-    attempted_ports.append(port)
-    if result['status'] == "open":
-      open_ports.append(port)
-    elif result['status'] == "closed":
-      closed.append(port)
-    elif result['status'] == "unknown":
-      unknown.append(port)
-  print("\n--- SCAN SUMMARY ---")
-  print(f"Attempted ports: {attempted_ports}")
-  print(f"Open ports: {open_ports}")
-  print(f"Closed ports: {closed}")
-  print(f"Unknown: {unknown}")
-  return results
-      
+        return {
+            "target": target,
+            "port": port,
+            "status": status
+        }
+
+    except ConnectionRefusedError:
+        status = "closed"
+
+    except TimeoutError as e:
+        status = "unknown"
+        error = str(e)
+
+    except OSError as e:
+        if e.errno == errno.ECONNREFUSED:
+            status = "closed"
+        else:
+            status = "unknown"
+            error = str(e)
+
+    result = {
+        "target": target,
+        "port": port,
+        "status": status
+    }
+
+    if error:
+        result["error"] = error
+
+    return result
+
+
+def scan_ports(target, ports, timeout=0.9):
+    results = []
+    attempted_ports = []
+    open_ports = []
+    closed_ports = []
+    unknown_ports = []
+
+    for port in ports:
+        result = scan_port(target, port, timeout)
+        results.append(result)
+        attempted_ports.append(port)
+
+        if result["status"] == "open":
+            open_ports.append(port)
+        elif result["status"] == "closed":
+            closed_ports.append(port)
+        else:
+            unknown_ports.append(port)
+
+    print("\n--- SCAN SUMMARY ---")
+    print(f"Attempted ports: {attempted_ports}")
+    print(f"Open ports: {open_ports}")
+    print(f"Closed ports: {closed_ports}")
+    print(f"Unknown: {unknown_ports}")
+
+    return results
 
 
 if __name__ == "__main__":
-  print(scan_ports("127.0.0.1", ports))
+    print(scan_ports("127.0.0.1", ports))
+  

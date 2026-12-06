@@ -22,10 +22,8 @@ from utils.logger import (
 )
 
 from rich.console import Console
-from rich.panel import Panel
 
 console = Console()
-
 
 
 def show_menu():
@@ -33,11 +31,11 @@ def show_menu():
 [bold cyan]
 ##############################
 #        _  __   __ _____    #
-#       / \ \ \ / /|__  /    #
-#      / _ \ \ V /   / /     #
-#     / ___ \ | |   / /_     #
-#    /_/   \_\|_|  /____|    #
-############################## 
+#       / \\ \\ \\ / /|__  /    #
+#      / _ \\ \\ V /   / /     #
+#     / ___ \\ | |   / /_     #
+#    /_/   \\_\\|_|  /____|    #
+##############################
 [/bold cyan]
 [bold white]       A Y Z   R E C O N[/bold white]
 [dim] Network Reconnaissance Toolkit[/dim]
@@ -61,28 +59,6 @@ def show_menu():
             return int(choice)
 
         failure("Invalid choice. Select a number from 1 to 6.")
-    
-
-choice = show_menu()
-choice = show_menu()
-
-if choice == 1:
-    print("IP Intelligence selected")
-
-elif choice == 2:
-    print("Subnet Analysis selected")
-
-elif choice == 3:
-    print("Host Discovery selected")
-
-elif choice == 4:
-    print("Port Scanner selected")
-
-elif choice == 5:
-    print("Full Reconnaissance selected")
-
-elif choice == 6:
-    print("Goodbye!")
 
 
 def get_target():
@@ -136,8 +112,10 @@ def get_discovery_port():
 
         try:
             port = int(value)
+
             if 1 <= port <= 65535:
                 return port
+
         except ValueError:
             pass
 
@@ -177,42 +155,93 @@ def get_scan_ports():
             failure("Enter valid comma-separated port numbers.")
 
 
+def run_full_recon():
+    console.print("\n[bold cyan]Starting Full Reconnaissance[/bold cyan]")
+
+    validation = get_target()
+    target = validation["address"]
+
+    console.print("\n[bold cyan]1. IP Intelligence[/bold cyan]")
+    display_info(validation)
+
+    console.print("\n[bold cyan]2. Subnet Analysis[/bold cyan]")
+    subnet = get_subnet(target)
+    display_subnet_info(subnet)
+
+    console.print("\n[bold cyan]3. Host Discovery[/bold cyan]")
+    discovery_port = get_discovery_port()
+    discovery = discover_host(target, discovery_port)
+    display_discovery_result(discovery)
+
+    console.print("\n[bold cyan]4. TCP Port Scanning[/bold cyan]")
+    ports = get_scan_ports()
+    results = scan_ports(target, ports)
+    display_scan_results(results)
+
+    console.print("\n[bold cyan]5. Report Generation[/bold cyan]")
+
+    report = format_scan_results(
+        results,
+        validation=validation,
+        subnet=subnet,
+        discovery=discovery
+    )
+
+    save_choice = input(
+        "\nSave reconnaissance report as JSON? (y/n): "
+    ).strip().lower()
+
+    if save_choice == "y":
+        try:
+            report_path = save_json_report(report)
+            success(f"Report saved: {report_path}")
+
+        except (RuntimeError, ValueError) as error:
+            failure(str(error))
+
+    else:
+        warning("Report was not saved.")
+
+    success("Full reconnaissance completed.")
+
+
 def main():
     while True:
         choice = show_menu()
 
-        if choice == 1:
-            
-            validation = get_target()
-            display_info(validation)
+        try:
+            if choice == 1:
+                validation = get_target()
+                display_info(validation)
 
-        elif choice == 2:
-            
-            validation = get_target()
-            subnet = get_subnet(validation["address"])
-            display_subnet_info(subnet)
+            elif choice == 2:
+                validation = get_target()
+                subnet = get_subnet(validation["address"])
+                display_subnet_info(subnet)
 
-        elif choice == 3:
-            
-            validation = get_target()
-            port = get_discovery_port()
-            discovery = discover_host(validation["address"], port)
-            display_discovery_result(discovery)
+            elif choice == 3:
+                validation = get_target()
+                port = get_discovery_port()
+                discovery = discover_host(validation["address"], port)
+                display_discovery_result(discovery)
 
-        elif choice == 4:
-            
-            validation = get_target()
-            ports = get_scan_ports()
-            results = scan_ports(validation["address"], ports)
-            display_scan_results(results)
+            elif choice == 4:
+                validation = get_target()
+                ports = get_scan_ports()
+                results = scan_ports(validation["address"], ports)
+                display_scan_results(results)
 
-        elif choice == 5:
-            
-            run_full_recon()
+            elif choice == 5:
+                run_full_recon()
 
-        elif choice == 6:
-            success("Exiting AYZ Recon. Goodbye!")
-            break
+            elif choice == 6:
+                success("Exiting AYZ Recon. Goodbye!")
+                break
+
+        except (ValueError, OSError, RuntimeError) as error:
+            failure(f"Operation failed: {error}")
+
+
 if __name__ == "__main__":
     main()
-  
+    

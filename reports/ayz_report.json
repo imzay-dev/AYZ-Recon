@@ -1,0 +1,72 @@
+{
+    "tool": "AYZ Recon",
+    "timestamp": "2026-12-06T11:01:34.510103+00:00",
+    "target": "80.5.80.17",
+    "ip_intelligence": {
+        "valid": true,
+        "address": "80.5.80.17",
+        "version": 4,
+        "category": "global",
+        "is_private": false,
+        "is_global": true,
+        "is_loopback": false,
+        "is_link_local": false
+    },
+    "subnet": {
+        "valid": true,
+        "IP version": 4,
+        "number of addresses": 8388608,
+        "first usable host": "80.0.0.1",
+        "last usable host": "80.127.255.254",
+        "number of usable addresses": 8388606,
+        "network addresses": "80.0.0.0",
+        "broadcast addresses": "80.127.255.255",
+        "subnet mask": "255.128.0.0",
+        "CIDR notation": "/9"
+    },
+    "discovery": {
+        "status": "unknown",
+        "port": 443,
+        "method": "tcp",
+        "target": "80.5.80.17",
+        "error": "timed out"
+    },
+    "summary": {
+        "attempted": 5,
+        "open": 0,
+        "closed": 0,
+        "unknown": 5
+    },
+    "results": [
+        {
+            "target": "80.5.80.17",
+            "port": 22,
+            "status": "unknown",
+            "error": "timed out"
+        },
+        {
+            "target": "80.5.80.17",
+            "port": 53,
+            "status": "unknown",
+            "error": "timed out"
+        },
+        {
+            "target": "80.5.80.17",
+            "port": 80,
+            "status": "unknown",
+            "error": "timed out"
+        },
+        {
+            "target": "80.5.80.17",
+            "port": 443,
+            "status": "unknown",
+            "error": "timed out"
+        },
+        {
+            "target": "80.5.80.17",
+            "port": 8080,
+            "status": "unknown",
+            "error": "timed out"
+        }
+    ]
+}

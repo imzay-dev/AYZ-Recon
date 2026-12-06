@@ -1,30 +1,8 @@
-AYZ RECON 🔍
+AYZ-RECON 🔍
 
 Network Reconnaissance Toolkit
 
-AYZ RECON is a Python-based network reconnaissance toolkit designed to perform IP address intelligence, subnet analysis, host discovery, and TCP port scanning through a simple interactive command-line interface.
-
-Built with Python, the tool combines modular network analysis functions with an attractive terminal interface powered by the Rich library.
-
-🚀 Features
-
-- IP Address Intelligence – Validate and retrieve information about IPv4 and IPv6 addresses.
-- Subnet Analysis – Analyse network ranges using CIDR notation, including automatic subnet handling.
-- Host Discovery – Check host availability using a configurable TCP port.
-- TCP Port Scanner – Scan selected TCP ports to identify accessible services.
-- Full Reconnaissance – Combine multiple reconnaissance operations into one workflow.
-- Input Validation – Validate IP addresses, subnet ranges, and port numbers.
-- JSON Reporting – Save reconnaissance results as JSON reports.
-- Terminal Interface – Interactive menu with coloured output using Rich.
-- Logging and Feedback – Display success messages, warnings, and errors.
-
-🛠️ Technologies Used
-
-- Python 3
-- IPaddress
-- Rich
-- TCP Networking
-- JSON
+AYZ-RECON is a Python-based network reconnaissance toolkit designed to perform IP address intelligence, subnet analysis, host discovery, and TCP port scanning through an interactive command-line interface.
 
 ## 📁 Project Structure
 
@@ -46,29 +24,47 @@ AYZ-RECON/
 └── README.md
 ```
 
+🚀 Features
+
+- IP Address Intelligence
+- IPv4 and IPv6 Validation
+- Subnet Analysis
+- Custom CIDR Support
+- TCP Host Discovery
+- TCP Port Scanning
+- Full Network Reconnaissance
+- JSON Report Generation
+- Coloured Terminal Output
+- Input Validation and Error Handling
+
+🛠️ Requirements
+
+- Python 3.8+
+- Rich Python library
+
 📦 Installation
 
 Clone the repository:
 
-git clone https://github.com/YOUR_USERNAME/AYZ-RECON.git
+git clone https://github.com/imzay-dev/AYZ-Recon.git
 
-Navigate into the project directory:
+Navigate into the project:
 
-cd AYZ-RECON
+cd AYZ-Recon
 
-Install the required dependency:
+Install dependencies:
 
-pip install rich , colorama
+pip install rich
 
 ▶️ Usage
 
-Run the toolkit:
+Start AYZ-RECON:
 
 python main.py
 
-Select an option from the interactive menu:
+📋 Main Menu
 
-Option| Function
+Option| Description
 1| IP Address Intelligence
 2| Subnet Analysis
 3| Host Discovery
@@ -76,38 +72,34 @@ Option| Function
 5| Full Reconnaissance
 6| Exit
 
-Follow the prompts to enter your target IP address, subnet, discovery port, or scan ports.
-
-📋 Example
-
-AYZ RECON
-Network Reconnaissance Toolkit
-
-MAIN MENU
-
-1. IP Address Intelligence
-2. Subnet Analysis
-3. Host Discovery
-4. TCP Port Scanner
-5. Full Reconnaissance
-6. Exit
+📊 Example
 
 AYZ Recon >> 1
 
 Enter target IP address: 192.168.1.1
 
+📄 Reporting
+
+AYZ-RECON includes JSON reporting utilities for saving reconnaissance results.
+
 🔐 Disclaimer
 
-AYZ RECON is intended for educational purposes, authorized security testing, and network administration.
+This project is intended for educational purposes, authorized security testing, and network administration.
 
-Only scan networks, systems, and IP addresses that you own or have explicit permission to test.
+Only scan systems and networks that you own or have explicit permission to test.
 
-The developer is not responsible for unauthorized or illegal use of this tool.
+The developer is not responsible for unauthorized or illegal use of this software.
 
-👨‍💻 Developer: ZAY 
+👨‍💻 Developer: Zay
 
+<<<<<<< HEAD
 Python Network Reconnaissance Project
 
 ---
  
 ⭐ If you find this project useful, consider giving it a star on GitHub.
+=======
+Developed with Python.
+
+⭐ If you find this project useful, consider giving it a star on GitHub.
+>>>>>>> ce9c0b5 (Major bug fixes)

@@ -1,3 +1,4 @@
+
 from datetime import datetime, timezone
 
 from rich.console import Console
@@ -10,13 +11,16 @@ console = Console()
 def display_scan_results(results):
     if not results:
         console.print(
-            Panel("[yellow]No scan results available.[/yellow]",
-                  title="AYZ Recon")
+            Panel(
+                "[yellow]No scan results available.[/yellow]",
+                title="AYZ Recon"
+            )
         )
         return
 
     table = Table(title="AYZ Recon - Port Scan Results")
 
+    table.add_column("Target")
     table.add_column("Port", justify="center")
     table.add_column("Status", justify="center")
     table.add_column("Service", justify="center")
@@ -32,39 +36,48 @@ def display_scan_results(results):
         colour = colours.get(status, "yellow")
 
         table.add_row(
+            str(result.get("target", "N/A")),
             str(result.get("port", "N/A")),
             f"[{colour}]{status.upper()}[/{colour}]",
-            result.get("service", "unknown")
+            str(result.get("service", "unknown"))
         )
 
     console.print(table)
-  
 
 
 def display_info(result):
-  if not result['valid']:
-    print(f"failure in the chain")
-    return
-  else:
-    print("="*10)
-    print("AYZ Recon")
-    print("="*10)
-    print(f"IP address:{result['address']}")
-    print(f"Version:{result['version']}")
-    print(f"Link local:{result['is_link_local']}")
-    print(f"Loopback:{result['is_loopback']}")
-    print(f"Global:{result['is_global']}")
-    print(f"private:{result['is_private']}")
+    if not result or not result.get("valid", False):
+        console.print(
+            Panel(
+                "[red]IP validation failed.[/red]",
+                title="AYZ Recon"
+            )
+        )
+        return
 
+    console.print(
+        Panel(
+            f"IP address: {result.get('address', 'N/A')}\n"
+            f"Version: {result.get('version', 'N/A')}\n"
+            f"Category: {result.get('category', 'N/A')}\n"
+            f"Link local: {result.get('is_link_local', False)}\n"
+            f"Loopback: {result.get('is_loopback', False)}\n"
+            f"Global: {result.get('is_global', False)}\n"
+            f"Private: {result.get('is_private', False)}",
+            title="AYZ Recon - IP Intelligence"
+        )
+    )
 
 
 def format_scan_results(results, validation=None, subnet=None, discovery=None):
+    results = results or []
+
     open_ports = []
     closed_ports = []
     unknown_ports = []
 
     for result in results:
-        status = result.get("status")
+        status = result.get("status", "unknown")
 
         if status == "open":
             open_ports.append(result)
@@ -73,12 +86,17 @@ def format_scan_results(results, validation=None, subnet=None, discovery=None):
         else:
             unknown_ports.append(result)
 
+    target = None
+
+    if validation and validation.get("valid"):
+        target = validation.get("address")
+    elif results:
+        target = results[0].get("target")
+
     return {
         "tool": "AYZ Recon",
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "target": validation.get("address") if validation else (
-            results[0]["target"] if results else None
-        ),
+        "target": target,
         "ip_intelligence": validation,
         "subnet": subnet,
         "discovery": discovery,
@@ -92,45 +110,29 @@ def format_scan_results(results, validation=None, subnet=None, discovery=None):
     }
 
 
-
 def display_subnet_info(result):
-    if not result.get("valid"):
+    if not result or not result.get("valid", False):
         console.print("[red]Subnet analysis failed.[/red]")
         return
 
     table = Table(title="AYZ Recon - Subnet Intelligence")
-    table.add_column("Property")
-    table.add_column("Value")
-
-    for key, value in result.items():
-        if key != "valid":
-            table.add_row(key, str(value))
-
-    console.print(table)
-
-
-
-
-
-
-def display_subnet_info(result):
-    if result.get("valid") is False:
-        console.print("[red]Invalid subnet information[/red]")
-        return
-
-    table = Table(title="Subnet Information")
 
     table.add_column("Property", style="cyan")
     table.add_column("Value", style="green")
 
     for key, value in result.items():
-        table.add_row(str(key), str(value))
+        if key != "valid":
+            table.add_row(str(key), str(value))
 
     console.print(table)
 
 
 def display_discovery_result(result):
-    table = Table(title="Host Discovery")
+    if not result:
+        console.print("[yellow]No discovery results available.[/yellow]")
+        return
+
+    table = Table(title="AYZ Recon - Host Discovery")
 
     table.add_column("Property", style="cyan")
     table.add_column("Value", style="green")
@@ -139,3 +141,4 @@ def display_discovery_result(result):
         table.add_row(str(key), str(value))
 
     console.print(table)
+  
