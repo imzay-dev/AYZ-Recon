@@ -45,8 +45,11 @@ AYZ-RECON/
 📦 Installation
 
 git clone https://github.com/imzay-dev/AYZ-Recon.git
+
 cd AYZ-Recon
+
 pip install -r requirements.txt
+
 python main.py
 
 ▶️ Usage
