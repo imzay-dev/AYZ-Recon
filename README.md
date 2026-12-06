@@ -26,8 +26,9 @@ Built with Python, the tool combines modular network analysis functions with an 
 - TCP Networking
 - JSON
 
-📁 Project Structure
+## 📁 Project Structure
 
+```text
 AYZ-RECON/
 │
 ├── main.py
@@ -43,6 +44,7 @@ AYZ-RECON/
 │   └── logger.py
 │
 └── README.md
+```
 
 📦 Installation
 
