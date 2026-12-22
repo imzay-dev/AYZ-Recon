@@ -1,0 +1,15 @@
+*.pyc
+*__pycache__
+reports/ayz_report.json
+
+__pycache__/
+*.py[cod]
+reports/
+
+__pycache__/
+*.py[cod]
+reports/
+
+__pycache__/
+*.py[cod]
+reports/

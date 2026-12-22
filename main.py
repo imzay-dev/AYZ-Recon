@@ -41,8 +41,8 @@ def show_menu():
 [dim] Network Reconnaissance Toolkit[/dim]
 
 [bold cyan]╔══════════════════════════════════╗
-║            MAIN MENU             ║
 ╠══════════════════════════════════╣
+║            MAIN MENU             ║
 ║  [green]1.[/green] IP Address Intelligence    ║
 ║  [green]2.[/green] Subnet Analysis            ║
 ║  [green]3.[/green] Host Discovery             ║
